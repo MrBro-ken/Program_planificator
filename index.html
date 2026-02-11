@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Planificador</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<h1>Mi Planificador</h1>
+
+<div class="calendar" id="calendar"></div>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3>Actividad</h3>
+    <input id="name" placeholder="Nombre"><br><br>
+    <textarea id="desc" placeholder="Descripción"></textarea><br><br>
+    Desde: <input type="time" id="start"><br><br>
+    Hasta: <input type="time" id="end"><br><br>
+
+    <button onclick="saveEvent()">Guardar</button>
+    <button onclick="closeModal()">Cancelar</button>
+  </div>
+</div>
+
+<script>
+const days = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+const calendar = document.getElementById("calendar");
+const modal = document.getElementById("modal");
+
+let selectedDay = null;
+let events = JSON.parse(localStorage.getItem("events")) || {};
+
+function buildCalendar() {
+  calendar.innerHTML = "";
+  days.forEach((d, index) => {
+    const div = document.createElement("div");
+    div.className = "day";
+    div.innerHTML = `<h3>${d}</h3>
+      <button onclick="openModal(${index})">+</button>
+      <div id="events-${index}"></div>`;
+    calendar.appendChild(div);
+  });
+  renderEvents();
+}
+
+function openModal(day) {
+  selectedDay = day;
+  document.getElementById("name").value = "";
+  document.getElementById("desc").value = "";
+  document.getElementById("start").value = "";
+  document.getElementById("end").value = "";
+  modal.style.display = "flex";
+}
+
+function closeModal() {
+  modal.style.display = "none";
+}
+
+function saveEvent() {
+  const name = document.getElementById("name").value;
+  const desc = document.getElementById("desc").value;
+  const start = document.getElementById("start").value;
+  const end = document.getElementById("end").value;
+
+  if (!events[selectedDay]) events[selectedDay] = [];
+
+  events[selectedDay].push({ name, desc, start, end });
+
+  localStorage.setItem("events", JSON.stringify(events));
+  closeModal();
+  renderEvents();
+}
+
+function deleteEvent(day, index) {
+  events[day].splice(index, 1);
+  localStorage.setItem("events", JSON.stringify(events));
+  renderEvents();
+}
+
+function renderEvents() {
+  for (let i = 0; i < 7; i++) {
+    const container = document.getElementById(`events-${i}`);
+    if (!container) continue;
+    container.innerHTML = "";
+
+    if (events[i]) {
+      events[i].forEach((ev, idx) => {
+        const e = document.createElement("div");
+        e.className = "event";
+        e.innerHTML = `
+          <b>${ev.name}</b><br>
+          ${ev.start} - ${ev.end}<br>
+          ${ev.desc}<br>
+          <button onclick="deleteEvent(${i},${idx})">Borrar</button>
+        `;
+        container.appendChild(e);
+      });
+    }
+  }
+}
+
+buildCalendar();
+</script><br><br>
+<h5>Para mas preguntas sobre el programa visite:</h5>
+<a target="_blank" href="https://www.instagram.com/jeff.__.art?igsh=NDhmYzFoaDZmNHFs"><button>Jeff._.art</button></a>
+</body>
+</html>

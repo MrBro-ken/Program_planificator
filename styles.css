@@ -1,0 +1,86 @@
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #eef2f7, #dbe6f6);
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.day {
+  background: white;
+  border-radius: 14px;
+  padding: 10px;
+  min-height: 130px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s;
+}
+
+.day:hover {
+  transform: translateY(-3px);
+}
+
+.day h3 {
+  margin: 0;
+  color: #444;
+}
+
+.event {
+  background: #e3f2fd;
+  padding: 6px;
+  margin-top: 6px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+button {
+  background: #0fd6fe;
+  color: white;
+  border: none;
+  padding: 6px 8px;
+  border-radius: 6px;
+  margin-top: 5px;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #357abd;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  width: 300px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+input, textarea {
+  width: 100%;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-top: 3px;
+}
